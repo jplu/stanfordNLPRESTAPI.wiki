@@ -1,0 +1,456 @@
+= ADEL
+
+
+[[_overview]]
+== Overview
+REST API over Stanford CoreNLP framework to get results in NIF format. This
+API uses a system of profiles respecting the following pattern:
+extractor_language_setting. Where extractor correspond to one of the
+available methods. Next, language must be the language for which Stanford
+CoreNLP will be set, and name is the name of the setting.
+
+
+=== Version information
+[%hardbreaks]
+__Version__ : 4.0.0
+
+
+=== Contact information
+[%hardbreaks]
+__Contact__ : Julien Plu
+
+
+=== URI scheme
+[%hardbreaks]
+__Host__ : localhost:7000
+__BasePath__ : /v4
+__Schemes__ : HTTP
+
+
+
+
+[[_paths]]
+== Paths
+
+[[_coref_post]]
+=== POST /coref
+
+==== Description
+Extract and type entities from a document by using the Coref annotator.
+In order to know which profiles are available you have to retrive the
+list by querying the /profiles method.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4,.^2"]
+|===
+|Type|Name|Description|Schema|Default
+|**Query**|**lang** +
+__optional__|Language of the submited document|string|`"en"`
+|**Query**|**setting** +
+__optional__|Setting to use to extract the entities|string|`"none"`
+|**Body**|**document** +
+__required__|The document or URL (pointing to a HTML document) to process|<<_document,Document>>|
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Successful response in NIF format|No Content
+|**default**|Unexpected error|<<_error,Error>>
+|===
+
+
+==== Consumes
+
+* `application/json;charset=utf-8`
+
+
+==== Produces
+
+* `text/turtle;charset=utf-8`
+* `application/json;charset=utf-8`
+
+
+==== Tags
+
+* Coref
+
+
+[[_date_post]]
+=== POST /date
+
+==== Description
+Extract and type entities from a document by using the Date annotator.
+In order to know which profiles are available you have to retrive the
+list by querying the /profiles method.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4,.^2"]
+|===
+|Type|Name|Description|Schema|Default
+|**Query**|**lang** +
+__optional__|Language of the submited document|string|`"en"`
+|**Query**|**setting** +
+__optional__|Setting to use to extract the entities|string|`"none"`
+|**Body**|**document** +
+__required__|The document or URL (pointing to a HTML document) to process|<<_document,Document>>|
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Successful response in NIF format|No Content
+|**default**|Unexpected error|<<_error,Error>>
+|===
+
+
+==== Consumes
+
+* `application/json;charset=utf-8`
+
+
+==== Produces
+
+* `text/turtle;charset=utf-8`
+* `application/json;charset=utf-8`
+
+
+==== Tags
+
+* Date
+
+
+[[_gazetteer_post]]
+=== POST /gazetteer
+
+==== Description
+Extract and type entities from a document by using the Gazetteer
+annotator. In order to know which profiles are available you have to
+retrive the list by querying the /profiles method.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4,.^2"]
+|===
+|Type|Name|Description|Schema|Default
+|**Query**|**lang** +
+__optional__|Language of the submited document|string|`"en"`
+|**Query**|**setting** +
+__optional__|Setting to use to extract the entities|string|`"none"`
+|**Body**|**document** +
+__required__|The document or URL (pointing to a HTML document) to process|<<_document,Document>>|
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Successful response in NIF format|No Content
+|**default**|Unexpected error|<<_error,Error>>
+|===
+
+
+==== Consumes
+
+* `application/json;charset=utf-8`
+
+
+==== Produces
+
+* `text/turtle;charset=utf-8`
+* `application/json;charset=utf-8`
+
+
+==== Tags
+
+* Gazetteer
+
+
+[[_ner_post]]
+=== POST /ner
+
+==== Description
+Extract and type entities from a document by using the NER annotator. In
+order to know which profiles are available you have to retrive the list
+by querying the /profiles method.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4,.^2"]
+|===
+|Type|Name|Description|Schema|Default
+|**Query**|**lang** +
+__optional__|Language of the submited document|string|`"en"`
+|**Query**|**setting** +
+__optional__|Setting to use to extract the entities|string|`"none"`
+|**Body**|**document** +
+__required__|The document or URL (pointing to a HTML document) to process|<<_document,Document>>|
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Successful response in NIF format|No Content
+|**default**|Unexpected error|<<_error,Error>>
+|===
+
+
+==== Consumes
+
+* `application/json;charset=utf-8`
+
+
+==== Produces
+
+* `text/turtle;charset=utf-8`
+* `application/json;charset=utf-8`
+
+
+==== Tags
+
+* NER
+
+
+[[_number_post]]
+=== POST /number
+
+==== Description
+Extract and type entities from a document by using the Number annotator.
+In order to know which profiles are available you have to retrive the
+list by querying the /profiles method.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4,.^2"]
+|===
+|Type|Name|Description|Schema|Default
+|**Query**|**lang** +
+__optional__|Language of the submited document|string|`"en"`
+|**Query**|**setting** +
+__optional__|Setting to use to extract the entities|string|`"none"`
+|**Body**|**document** +
+__required__|The document or URL (pointing to a HTML document) to process|<<_document,Document>>|
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Successful response in NIF format|No Content
+|**default**|Unexpected error|<<_error,Error>>
+|===
+
+
+==== Consumes
+
+* `application/json;charset=utf-8`
+
+
+==== Produces
+
+* `text/turtle;charset=utf-8`
+* `application/json;charset=utf-8`
+
+
+==== Tags
+
+* Number
+
+
+[[_pos_post]]
+=== POST /pos
+
+==== Description
+Extract and type entities from a document by using the POS annotator. In
+order to know which profiles are available you have to retrive the list
+by querying the /profiles method.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4,.^2"]
+|===
+|Type|Name|Description|Schema|Default
+|**Query**|**lang** +
+__optional__|Language of the submited document|string|`"en"`
+|**Query**|**setting** +
+__optional__|Setting to use to extract the entities|string|`"none"`
+|**Body**|**document** +
+__required__|The document or URL (pointing to a HTML document) to process|<<_document,Document>>|
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Successful response in NIF format|No Content
+|**default**|Unexpected error|<<_error,Error>>
+|===
+
+
+==== Consumes
+
+* `application/json;charset=utf-8`
+
+
+==== Produces
+
+* `text/turtle;charset=utf-8`
+* `application/json;charset=utf-8`
+
+
+==== Tags
+
+* POS
+
+
+[[_profile_fullname_get]]
+=== GET /profile/{fullName}
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4"]
+|===
+|Type|Name|Description|Schema
+|**Path**|**fullName** +
+__required__|Full name of a profile respecting the format: extractor_language_name|string
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Successful response in JSON format|No Content
+|**default**|Unexpected error|<<_error,Error>>
+|===
+
+
+[[_profiles_get]]
+=== GET /profiles
+
+==== Description
+Get the list of all the available profiles.
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Successful response in JSON format|No Content
+|**default**|Unexpected error|<<_error,Error>>
+|===
+
+
+==== Produces
+
+* `application/json;charset=utf-8`
+
+
+==== Tags
+
+* Profiles
+
+
+[[_tokenize_post]]
+=== POST /tokenize
+
+==== Description
+Extract and type entities from a document by using the Tokenize
+annotator. In order to know which profiles are available you have to
+retrive the list by querying the /profiles method.
+
+
+==== Parameters
+
+[options="header", cols=".^2,.^3,.^9,.^4,.^2"]
+|===
+|Type|Name|Description|Schema|Default
+|**Query**|**lang** +
+__optional__|Language of the submited document|string|`"en"`
+|**Query**|**setting** +
+__optional__|Setting to use to extract the entities|string|`"none"`
+|**Body**|**document** +
+__required__|The document or URL (pointing to a HTML document) to process|<<_document,Document>>|
+|===
+
+
+==== Responses
+
+[options="header", cols=".^2,.^14,.^4"]
+|===
+|HTTP Code|Description|Schema
+|**200**|Successful response in NIF format|No Content
+|**default**|Unexpected error|<<_error,Error>>
+|===
+
+
+==== Consumes
+
+* `application/json;charset=utf-8`
+
+
+==== Produces
+
+* `text/turtle;charset=utf-8`
+* `application/json;charset=utf-8`
+
+
+==== Tags
+
+* Tokenize
+
+
+
+
+[[_definitions]]
+== Definitions
+
+[[_document]]
+=== Document
+
+[options="header", cols=".^3,.^11,.^4"]
+|===
+|Name|Description|Schema
+|**content** +
+__optional__|Content of the processed document (content XOR URL must be specified)|string
+|**url** +
+__optional__|Valid URL of a HTML document (content XOR URL must be specified)|string
+|===
+
+
+[[_error]]
+=== Error
+
+[options="header", cols=".^3,.^4"]
+|===
+|Name|Schema
+|**code** +
+__optional__|integer(int32)
+|**message** +
+__optional__|string
+|===
